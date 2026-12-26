@@ -1,0 +1,22 @@
+# Research inputs and reports stay local
+/archive/
+/work/
+/reports/
+/outputs/
+/data.json
+/urls.json
+/extracts.json
+/*.html
+*.zip
+*.csv
+*.xlsx
+*.pdf
+.env
+.env.*
+*.pem
+*.key
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+node_modules/
