@@ -101,10 +101,3 @@ python scripts/export.py ../work/huangyang-stock-research-v1.1.0.zip
 
 </details>
 
-## 课程参考与许可
-
-本项目由学习者独立实现，参考「黄阳的学习分享」的两节公开课 [AI 智能体在股票数据分析上的应用](https://www.bilibili.com/video/BV1kuSwzUEhU/) 和 [图解公司运营，用数据分析招商银行发展趋势](https://www.bilibili.com/video/BV1tVWPzYEVP/)。项目与课程作者无隶属关系。数据来源、图表实现和统计口径见[方法说明](references/method.md)。
-
-本仓库的原创代码、说明和示例采用 [MIT License](LICENSE)。该许可不涵盖第三方视频、课件、商标、财报或行情数据。引用和再分发第三方材料时，请核对相应的使用条款。
-
-本项目用于学习和研究，不构成投资建议。
