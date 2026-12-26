@@ -1,0 +1,4 @@
+interface:
+  display_name: "黄阳课程研习 · A股公司图解"
+  short_description: "图解业绩与市值、业务规模与增速，拆解银行息差、资产质量和历史估值"
+  default_prompt: "用 $huangyang-stock-research 调研招商银行，分别画出经营与估值图，并说明哪些数据能验证判断。"
