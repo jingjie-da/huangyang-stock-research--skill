@@ -1,0 +1,4 @@
+interface:
+  display_name: "黄阳方法 · 指数与行业研究"
+  short_description: "复现指数与行业整体估值图，拆解成分、盈利和分红，生成交互式研究报告"
+  default_prompt: "用 $huangyang-index-research 分析中证红利，对照沪深300和银行业，生成含图表、数据与下一步观察项的 HTML。"
