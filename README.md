@@ -1,8 +1,15 @@
-# A 股公司图解 · Huangyang Stock Research
+# A 股图解 · 个股、指数与行业研究
 
-把财报、经营数据和行情放在同一条时间线上，看看一家公司的市值变化有多少来自利润，有多少来自估值。适用于 Codex 的中文股票研究 Skill。
+从一家公司到一组公司，用两套可分别安装的中文 Skill 追踪业绩、市场定价和分红。生成的 HTML 可以离线查看，也能导出数据复核。
+
+| 你想研究什么 | 选择哪个 Skill | 从哪里开始 |
+| --- | --- | --- |
+| 一家企业的利润、业务结构和相对估值 | [个股研究](SKILL.md) · `$huangyang-stock-research` | [模拟银行报告](docs/bank-demo.html) · [底表说明](references/method.md) |
+| 宽基、行业、红利风格或自选组合 | [指数与行业研究](skills/huangyang-index-research/SKILL.md) · `$huangyang-index-research` | [模拟组合报告](docs/index-demo.html) · [数据和运行说明](skills/huangyang-index-research/references/run.md) |
 
 [试跑示例](#试跑示例) · [在 Codex 中使用](#在-codex-中使用) · [读懂图表](#读懂图表) · [数据与口径](#数据与口径) · [MIT 许可](LICENSE)
+
+## 个股案例
 
 ![模拟银行总市值一年上涨 30.32%，同期滚动归母净利下降 2.84%，市盈率上升 34.13%](docs/market-vs-profit.png)
 
@@ -12,7 +19,33 @@
 
 > 三组图均由仓库中的[虚构银行数据](assets/bank-demo.json)生成，和真实证券无关。首图将两项指标换算为相对期初的变化率，报告中另有市值和利润的双轴原值图。
 
+## 组合案例
+
+如果三家公司的市值分别是 600、300 和 100 亿元，滚动归母利润分别是 60、15 和 −5 亿元，整体市盈率怎么算？
+
+| 虚构样本 | 总市值（亿元） | 滚动归母利润（亿元） | 个股 PE |
+| --- | ---: | ---: | ---: |
+| 甲 | 600 | 60 | 10 倍 |
+| 乙 | 300 | 15 | 20 倍 |
+| 丙 | 100 | −5 | 亏损 |
+| **合并** | **1,000** | **70** | **14.29 倍** |
+
+把亏损的丙也纳入分子和分母，整体 PE 为 **1,000 ÷ 70 ≈ 14.29 倍**。在[模拟组合报告](docs/index-demo.html)里切换到「横向比较」，可对照仅含甲乙的组合，其整体 PE 为 **900 ÷ 75 = 12 倍**。样本范围改变，估值结论也会变化。这里演示的是固定名单合并法，实际指数的发布值需另查编制口径。
+
 ## 试跑示例
+
+### 指数与行业
+
+下载 [index-demo.html](docs/index-demo.html) 后用浏览器打开。也可以用 Python 3.9+ 在仓库根目录执行下列命令，从[虚构组合数据](docs/index-demo.json)重新生成报告。示例无需联网。
+
+```sh
+python -B skills/huangyang-index-research/scripts/analyze.py docs/index-demo.json index-report.html
+```
+
+真实取数需要 Python 和 curl。先阅读[运行说明](skills/huangyang-index-research/references/run.md)，按需缩小[研究配置](skills/huangyang-index-research/assets/study.json)的范围。配置只定义研究对象，不包含历史行情。使用固定名单回看时，标明名单日期和幸存者偏差。公告日模式与季度回填模式的结果应分别解读。
+
+### 个股
+
 
 **直接看成品**　下载 [bank-demo.html](docs/bank-demo.html) 后用浏览器打开。在「经营图解」查看 14 张图，在「估值分析」切换 PE、PS、PB 和股息率。还可以在「数据与来源」下载 CSV 和 JSON。
 
@@ -24,16 +57,26 @@ node scripts/render.cjs assets/bank-demo.json demo.html
 
 ## 在 Codex 中使用
 
-把包含 `SKILL.md` 的目录命名为 `huangyang-stock-research`。选择一个安装位置，避免在同一项目里出现两个同名条目。
+两套 Skill 可以分开安装。个股入口仍在仓库根目录，兼容旧版路径。指数入口在 `skills/huangyang-index-research/`。请把需要的目录放到同一层。
 
-| 使用范围 | 放置位置 |
-| --- | --- |
-| 当前用户的所有项目 | `~/.agents/skills/huangyang-stock-research/` |
-| 单个项目 | `<项目根目录>/.agents/skills/huangyang-stock-research/` |
+| Skill | 从本仓库复制 | 用户级目标目录 |
+| --- | --- | --- |
+| 个股 | 根目录的 `SKILL.md`、`agents/`、`assets/`、`references/`、`scripts/`、`LICENSE` | `~/.agents/skills/huangyang-stock-research/` |
+| 指数与行业 | 整个 `skills/huangyang-index-research/`，包含 `scripts/xlrd.zip` | `~/.agents/skills/huangyang-index-research/` |
+
+如果只希望对单个项目生效，将 `~` 换成项目根目录。不要把两个同名的 `scripts/` 或 `assets/` 合并。
 
 Windows 用户可将 `~` 换成用户主目录 `%USERPROFILE%`。确认 `SKILL.md` 位于该文件夹第一层。若没有出现新条目，重启 Codex。参阅 [Codex 使用说明](https://developers.openai.com/codex/skills/)。
 
-**调研一家制造企业**
+**先看指数和行业**
+
+```text
+用 $huangyang-index-research 分析中证红利，以沪深300和中证银行为对照。
+比较过去八年的周度 PE 分布、合计利润和市值，说明亏损成分与调样如何影响结果。
+区分指数发布值和固定名单重算值，输出 HTML、数据日期、来源和下一步核验清单。
+```
+
+**再调研一家制造企业**
 
 ```text
 用 $huangyang-stock-research 调研赛轮轮胎（601058）。
@@ -70,6 +113,8 @@ A 股和 H 股分别计价。分股类数据不足时，注明缺口并停用相
 
 ## 数据与口径
 
+指数的合并算法、周频估值与样本对照见[指数分析方法](skills/huangyang-index-research/references/method.md)。下表说明个股工作流。
+
 | 研究步骤 | 使用的材料 | 可以复查的输出 |
 | --- | --- | --- |
 | 取数 | 公告、年报、行业经营数据、未复权收盘价和历期股本 | 原始链接、披露日与待核对行 |
@@ -97,7 +142,6 @@ node scripts/render.cjs ../work/data.json ../work/report.html
 python scripts/export.py ../work/huangyang-stock-research-v1.1.0.zip
 ```
 
-导出脚本只打包运行文件、虚构样例和许可声明。维护首页时，请单独保留本页和 `docs/` 目录。
+此命令只导出个股 Skill。需要单独分享指数 Skill 时，保留整个 `skills/huangyang-index-research/` 目录及其中的第三方许可。维护首页时，请单独保留本页和 `docs/` 目录。
 
 </details>
-

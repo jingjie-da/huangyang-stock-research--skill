@@ -8,6 +8,7 @@
 /extracts.json
 /*.html
 *.zip
+!skills/huangyang-index-research/scripts/xlrd.zip
 *.csv
 *.xlsx
 *.pdf
