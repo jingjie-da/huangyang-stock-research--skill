@@ -1,0 +1,288 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>@@TITLE@@ · 研究手册</title>
+<style>
+:root{--ink:#172f36;--muted:#586e72;--paper:#f4f5f1;--edge:#dce3df;--green:#006c60;--mint:#e4f2ed;--gold:#99622a;--rust:#b74e30;--blue:#326594;--mono:"SFMono-Regular",Consolas,monospace}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}a{color:var(--green);text-underline-offset:3px}button,select,input{font:inherit;color:inherit}select,button,input[type=search]{border:1px solid #cbd8d5;background:white;border-radius:7px;padding:7px 12px;font-size:14px;max-width:100%;cursor:pointer}button:hover{color:var(--green);background:#edf5f2}button.on{background:var(--ink);color:#fff;border-color:var(--ink)}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid #b37a30;outline-offset:2px}.wrap{width:min(1250px,94%);margin:auto}.top{background:#102f34;color:#fff}.bar,.row,.tools,.split,.inline,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bar,.split{justify-content:space-between}.bar{min-height:64px;padding:10px 0}.brand{font-weight:650;font-size:17px;letter-spacing:1px}.brand svg{vertical-align:-6px;margin-right:10px}.bar button{color:#eff9f7;background:none;border-color:#527076;font-size:13px}.meta{color:#c6d9d7;font-size:13px}.hero{padding:28px 0 16px}.hero h1{font-size:clamp(25px,3vw,36px);line-height:1.28;margin:6px 0 12px;letter-spacing:-.7px}.eyebrow,.kicker{font-size:12px;letter-spacing:1.6px;color:var(--green);font-weight:650}.kicker{font:600 12px var(--mono);letter-spacing:1px}.lead{font-size:16px;max-width:920px;margin:6px 0 8px;line-height:1.8}.tools{gap:8px}.tools select{font-weight:600;min-width:158px}.seg{display:inline-flex;gap:2px;background:#e4e9e5;padding:3px;border-radius:8px}.seg button{border:none;background:none;padding:5px 11px;font-size:13px;white-space:nowrap}.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px #102f341a;font-weight:650}
+nav{gap:4px;border-bottom:1px solid #cfd9d5;margin:0 0 19px;flex-wrap:nowrap;overflow-x:auto}nav a{font-size:14px;padding:12px 16px;color:var(--muted);white-space:nowrap;border-bottom:3px solid transparent;text-decoration:none}nav a:hover,nav a.on{color:var(--green);border-color:var(--green);font-weight:650}
+.box,.metrics{background:#fff;border:1px solid var(--edge);border-radius:13px;padding:22px 24px;min-width:0;margin-bottom:17px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);padding:17px 0}.stat{padding:0 23px;border-left:1px solid var(--edge)}.stat:first-child{border:none}.stat strong{letter-spacing:-.8px;font-size:clamp(23px,2.4vw,31px);font-weight:600;line-height:1.5;display:block}.stat small,.sub,small{color:var(--muted);font-size:13px}.stat small{display:block}.stat label{color:var(--muted);font-weight:500;font-size:13px}.grid{display:grid;grid-template-columns:minmax(0,2.04fr) minmax(280px,1fr);gap:17px}.equal{grid-template-columns:repeat(2,minmax(0,1fr))}h2,h3,p{margin:0}h2{font-size:20px;line-height:1.45;letter-spacing:-.3px}h3{font-size:16px;font-weight:650}h2+.sub,h3+p,.sub+p,p+p{margin-top:7px}.legend{font-size:12px;color:var(--muted);display:flex;gap:5px 16px;flex-wrap:wrap;margin:12px 0 5px}.swatch{display:inline-block;width:17px;height:0;vertical-align:4px;margin-right:6px;border-top:3px solid}.plot{width:100%;position:relative;min-width:0}.plot svg{display:block;overflow:visible;width:100%;touch-action:pan-y}.tip{position:absolute;background:#102e35f5;padding:10px 13px;border-radius:7px;z-index:4;color:#fff;pointer-events:none;font-size:13px;box-shadow:0 4px 15px #102f342b;max-width:95%}.tip b{color:white}.guide{padding:13px 16px;background:#edf5f2;border-radius:8px;color:#214943;font-size:14px;line-height:1.8;margin-top:13px}.note{font-size:13px;line-height:1.75;color:var(--muted);margin:12px 0 0}.warm{background:#fcf3e7;color:#815121}.rule{padding:13px 0;border-bottom:1px solid var(--edge)}.rule:last-child{border-bottom:none;padding-bottom:0}.tag{font-size:12px;color:var(--green);background:var(--mint);padding:3px 8px;display:inline-block;border-radius:5px;white-space:nowrap}.hot{color:var(--rust)}.cool{color:var(--green)}.gold{color:var(--gold)}.faint{color:var(--muted)}.num{font-family:var(--mono)}.tables{overflow:auto;max-height:540px;margin-top:12px}table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;text-align:right;white-space:nowrap}td,th{padding:10px;border-bottom:1px solid #e7ece8}th{background:#f0f4f1;color:#475f63;position:sticky;top:0;z-index:1;font-weight:550}th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:#fff}th:first-child{z-index:2;background:#f0f4f1}tr:last-child td{border-bottom:0}tbody tr:hover td{background:#f3f8f7}td button{padding:0;border:0;color:var(--green);font-weight:600;background:transparent}details{margin-top:12px}summary{cursor:pointer;color:var(--green);font-size:14px}li{margin-bottom:6px}.links a{display:inline-block;margin-right:15px}.hbar{display:grid;align-items:center;gap:9px;grid-template-columns:minmax(72px,1.1fr) 3fr minmax(68px,auto);font-size:13px;margin-top:13px}.track{height:10px;background:#edf1ed;border-radius:2px;position:relative}.track i{display:block;height:100%;background:#277d76;border-radius:2px}.check{display:grid;grid-template-columns:36px 1fr;gap:15px;padding:18px 0;border-bottom:1px solid var(--edge)}.check:last-child{border:0}.id{background:var(--mint);height:34px;text-align:center;color:var(--green);font:600 14px/34px var(--mono);border-radius:50%}.foot{font-size:12px;color:var(--muted);padding:14px 0 30px}.compact{font-size:14px}.hidden{display:none!important}.tabletools{margin-top:12px;gap:8px}.tabletools input{min-width:100px;width:180px}.case{border-top:3px solid var(--green)}.source{overflow-wrap:anywhere}.pad{margin-top:16px}.big{font-size:26px;font-weight:600}.empty{padding:20px;color:var(--muted)}.sweep{display:flex;align-items:center;gap:10px;margin-top:16px}.sweep input{flex:1;min-width:0;accent-color:var(--green)}.yearmark{font-family:var(--mono);font-size:12px;color:var(--muted)}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr);gap:0}.bar{gap:8px}.stat{padding:0 14px}.box{padding:18px}.tools{margin-top:5px}.hero{padding-top:18px}.meta{font-size:12px}nav a{padding:10px}.hero h1{margin-bottom:5px}}
+@media(max-width:640px){body{font-size:14px}.wrap{width:93%}.metrics{grid-template-columns:1fr 1fr;padding:0}.stat{padding:12px}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--edge)}.stat small{font-size:11px}.tools{width:100%}.tools select{width:100%}.box{padding:15px 13px}.bar .meta{display:none}.brand{font-size:15px}.bar{min-height:53px}.bar button{padding:4px 8px}.lead{font-size:14px}.seg button{padding:6px 9px}.seg{max-width:100%;overflow-x:auto}h2{font-size:18px}.hbar{gap:5px}.check{grid-template-columns:27px 1fr;gap:10px}.id{height:27px;line-height:27px}.bar .row{gap:7px}.hero h1{font-size:25px}.sub,.note{font-size:12px}}
+@media print{.wrap{width:100%}.tools,.bar button,nav,.tabletools,button,.sweep{display:none}.top{background:none;color:var(--ink)}body{background:white}.box,.metrics{break-inside:avoid}.tables{max-height:none;overflow:visible}table{font-size:9px}td,th{padding:4px}.grid{display:block}.meta{color:var(--muted)}.hero{padding:8px 0}}
+</style></head><body>
+<header class="top"><div class="wrap bar"><div class="brand"><svg width="31" height="26" viewBox="0 0 31 26" aria-hidden="true"><path d="M2 24V16M10 24V11M18 24V14M26 24V4" stroke="#65c6ac" stroke-width="4"/><path d="M1 10L10 4L18 8L28 1" stroke="white" fill="none" stroke-width="2"/></svg>指数与行业研究</div><div class="row"><span class="meta" id="asof"></span><button onclick="exportData()">导出数据</button><button onclick="print()">打印本页</button></div></div></header>
+<main class="wrap"><section class="hero"><div class="split"><div><div id="eyebrow" class="eyebrow"></div><h1 id="name"></h1></div><div class="tools"><select id="subject" aria-label="研究对象"></select><div id="ranges" class="seg"></div></div></div><p id="lead" class="lead"></p></section>
+<nav id="nav" aria-label="报告章节"></nav><div id="content"></div><footer class="foot">依据黄阳的学习分享三期公开视频独立整理　·　历史快照，打开文件不会自动刷新　·　仅供研究，不构成投资建议</footer></main>
+<script id="pack" type="application/json">@@DATA@@</script>
+<script>
+'use strict';
+const D=JSON.parse(document.getElementById('pack').textContent),$=id=>document.getElementById(id),
+E=v=>String(v??'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s])),
+ok=v=>typeof v==='number'&&Number.isFinite(v),f=(v,n=2)=>ok(v)?v.toLocaleString('zh-CN',{maximumFractionDigits:n,minimumFractionDigits:n}):'—',
+pct=(v,n=1)=>ok(v)?f(v,n)+'%':'—',signed=(v,n=1)=>ok(v)?(v>0?'+':'')+pct(v,n):'—',
+mult=v=>ok(v)?f(v)+' 倍':'—',change=(x,y)=>ok(x)&&y>0?(x/y-1)*100:null,ratio=(x,y)=>ok(x)&&y>0?100*x/y:null,
+sum=(a,fn=x=>x)=>a.reduce((s,x)=>s+fn(x),0),last=a=>a[a.length-1],clamp=(x,l,h)=>Math.max(l,Math.min(h,x)),
+C=['#006e64','#b55331','#3e75a3','#aa7a25','#7366a3','#668158'],stamp=s=>Date.parse(s+'T00:00:00Z'),
+ago=(d,n=1)=>{let x=new Date(stamp(d));x.setUTCFullYear(x.getUTCFullYear()-n);return x.toISOString().slice(0,10)},
+money=v=>!ok(v)?'—':Math.abs(v)>=10000?f(v/10000,2)+' 万亿':f(v,1)+' 亿',
+link=(t,u)=>/^https:\/\//.test(u||'')?'<a target="_blank" rel="noopener noreferrer" href="'+E(u)+'">'+E(t)+' ↗</a>':'',
+tag=t=>'<span class="tag">'+E(t)+'</span>',sub=t=>'<p class="sub">'+t+'</p>',note=t=>'<div class="note">'+t+'</div>',
+guide=(t,w=false)=>'<div class="guide '+(w?'warm':'')+'">'+t+'</div>',
+box=(t,cl='')=>'<section class="box '+cl+'">'+t+'</section>',
+grid=(a,b,s=false)=>'<div class="grid '+(s?'equal':'')+'">'+a+b+'</div>',
+heading=(t,r='')=>'<div class="split"><h2>'+t+'</h2>'+r+'</div>',
+stat=(t,v,d)=>'<div class="stat"><label>'+t+'</label><strong>'+v+'</strong><small>'+d+'</small></div>',
+metrics=(...a)=>'<div class="metrics">'+a.join('')+'</div>',
+table=(h,rr)=>'<div class="tables"><table><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rr.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>',
+titleText=(t,c)=>'<div class="rule"><h3>'+t+'</h3><p class="compact">'+c+'</p></div>',
+hbar=(n,a,right,color=C[0])=>'<div class="hbar"><span>'+E(n)+'</span><div class="track"><i style="width:'+clamp(a,0,100)+'%;background:'+color+'"></i></div><span style="text-align:right">'+right+'</span></div>',
+seg=(a,val,fn)=>'<div class="seg">'+a.map(([k,n])=>'<button class="'+(k==val?'on':'')+'" onclick="'+fn+'(\''+k+'\')">'+n+'</button>').join('')+'</div>';
+const all=[...D.series];for(const g of D.groups)if(!all.some(s=>s.code===g.code))all.push({name:g.name,code:g.code,kind:g.size===1?'公司案例':'自选组',points:[],provider:'自算'});
+let code=all.find(x=>x.code===D.focus)?.code||all[0].code,years=8,tab='pe',mode='pub',core=false,op=2,charts=[],S,G,A,P,B,M,live,cohort,groupRows;
+const tabs={pe:'估值位置',op:'业绩与市值',mix:'成分与分红',scan:'横向比较',watch:'下一步关注',how:'视频与口径'};
+function stats(points){
+ let xs=points.map(p=>p[1]).filter(x=>x>0),n=xs.length,v=last(points)?.[1];if(!(v>0))v=null;
+ if(!n)return {n,xs,v};let m=sum(xs)/n,sd=Math.sqrt(sum(xs,x=>(x-m)**2)/n),lo=m-sd,hi=m+sd;
+ return {xs,n,v,m,sd,lo,hi,rank:v?xs.filter(x=>x<=v).length/n*100:null,z:v&&sd?(v-m)/sd:null,share:100*xs.filter(x=>x>=lo&&x<=hi).length/n};
+}
+function pos(b){return !b.v?'本期无有效 PE':b.n<26||!b.sd?'样本不足':b.v>b.hi?'高于上沿':b.v<b.lo?'低于下沿':b.v>b.m?'区间偏上':'区间偏下'}
+function shorten(a){if(!a?.length)return [];let t=ago(last(a)[0],years);return a.filter(x=>x[0]>=t)}
+function analyzeMembers(g){
+ let m=g?.members.filter(x=>ok(x.cap))||[],same=m.filter(x=>ok(x.oldCap)&&ok(x.before)&&ok(x.oldRev));
+ const total=(a,k)=>a.length?sum(a,x=>x[k]):null;
+ let delta=(k,b)=>change(total(same,k),total(same,b)),rev=delta('rev','oldRev'),pr=delta('profit','before'),cap=delta('cap','oldCap'),cash=delta('cash','oldCash');
+ let revs=total(m,'rev'),profits=total(m,'profit'),caps=total(m,'cap'),divs=total(m,'cash');
+ return {m,same,rev,pr,cap,cash,revs,profits,caps,divs,yield:ratio(divs,caps),pe:profits>0?caps/profits:null,growing:same.filter(x=>x.profit>x.before).length,periods:[...new Set(m.map(x=>x.period))].sort(),loss:m.filter(x=>x.profit<0).length};
+}
+function state(){
+ S=all.find(x=>x.code===code);G=D.groups.find(x=>x.code===code);M=analyzeMembers(G);live=S.points.length>0;
+ if(!G&&live)mode='pub';if(!live&&mode==='pub')mode='asof';
+ let key=mode==='review'?'review':'asof';if(!G?.[key+'Core'])core=false;
+ cohort=core?G[key+'List'].length:G?.size;groupRows=shorten(G?.[key+(core?'Core':'')]);
+ A=shorten(S.points);P=mode==='pub'?A.map(r=>[r[0],r[2]>0?r[2]:null]):groupRows.map(r=>[r[0],r[5]===cohort&&r[3]>0?r[1]/r[3]:null]);
+ B=stats(P);
+}
+function choose(c){code=c;mode='pub';core=false;tab='pe';draw();window.scrollTo({top:0,behavior:'instant'})}
+function setYears(n){years=+n;draw()}
+function setMode(v){mode=v;core=false;draw()}
+function setCore(v){core=v==='1';draw()}
+function setOp(v){op=+v;draw()}
+function switchTab(x){tab=x;draw();window.scrollTo(0,0)}
+function jump(c,n){let idx=all.findIndex(x=>x.code===c);return '<button onclick="choose(all['+idx+'].code)">'+E(n)+'</button>'}
+function dateLabel(){return last(P)?.[0]||G?.date||D.end}
+function compare(a){if(!a.length)return null;let d=ago(last(a)[0]),b=last(a.filter(r=>r[0]<=d));return b&&stamp(d)-stamp(b[0])<=14*864e5?change(last(a)[1],b[1]):null}
+function legend(l){return '<div class="legend">'+l.map(x=>'<span><i class="swatch" style="border-color:'+x.c+';border-top-style:'+(x.dash?'dashed':'solid')+'"></i>'+E(x.label)+'</span>').join('')+'</div>'}
+function chart(rows,lines,opt={}){
+ const id='chart'+charts.length;charts.push(()=>plot(id,rows,lines,opt));return legend(lines.concat(opt.refs||[]))+'<div class="plot" id="'+id+'"></div>';
+}
+function plot(id,rows,lines,opt){
+ const el=$(id);if(!el)return;
+ const first=rows.findIndex(x=>lines.some(s=>ok(x[s.i])));if(first>0)rows=rows.slice(first);
+ const w=el.clientWidth,h=opt.h||280,l=opt.money?(w<430?48:64):40,r=opt.dual?(w<430?52:67):opt.refs?54:17,t=19,b=32,iw=w-l-r,ih=h-t-b;
+ if(!rows.length||!lines.some(s=>rows.some(x=>ok(x[s.i])))){el.innerHTML='<div class="empty">没有可用的同口径数据。</div>';return}
+ const dates=rows.map(x=>stamp(x[0])),t0=dates[0],t1=last(dates),pad=lines.some(s=>s.bar)?Math.min(14,iw/(opt.barCount||1)*.35):0,X=i=>t1===t0?l+iw/2:l+pad+(dates[i]-t0)/(t1-t0)*(iw-2*pad);
+ let txt=(x,y,s,a='middle',c='#647879',size=11)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+c+'" text-anchor="'+a+'">'+E(s)+'</text>';
+ const range=side=>{
+  let a=lines.filter(s=>!!s.right===side).flatMap(s=>rows.map(x=>x[s.i])).filter(ok);if(!side)(opt.refs||[]).forEach(x=>{if(ok(x.v))a.push(x.v)});
+  if(!a.length)a=[0,1];let lo=Math.min(...a),hi=Math.max(...a),p=(hi-lo||Math.abs(hi)||1)*.09;
+  let min=opt.dual||opt.zero?Math.min(0,lo-p):lo-p,max=hi+p;
+  return {min,max,Y:v=>t+(max-v)/(max-min)*ih}
+ };
+ let left=range(false),right=range(true),y=left.Y;
+ const line=(x1,y1,x2,y2,c,d='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" '+d+'/>';
+ const tick=v=>Math.abs(v)>=10000?(v/10000).toFixed(1)+'万':f(v,Math.abs(v)>=100?0:1);
+ let g='';if(opt.refs?.length===3)g+='<rect x="'+l+'" y="'+y(opt.refs[0].v)+'" width="'+iw+'" height="'+Math.max(0,y(opt.refs[2].v)-y(opt.refs[0].v))+'" fill="#f1f7f3"/>';
+ for(let i=0;i<=4;i++){let j=t+i*ih/4;g+=line(l,j,w-r,j,'#e4ebe7')+txt(l-7,j+4,tick(left.max-(left.max-left.min)*i/4),'end');if(opt.dual)g+=txt(w-r+6,j+4,tick(right.max-(right.max-right.min)*i/4),'start',C[1])}
+ let nt=Math.min(w<420?3:w<660?4:6,rows.length);for(let i=0;i<nt;i++){let j=Math.round((rows.length-1)*i/Math.max(1,nt-1));g+=txt(X(j),h-7,rows[j][0].slice(0,7),i===0?'start':i===nt-1?'end':'middle')}
+ let prev=-Infinity;for(let z of opt.refs||[]){let j=y(z.v);let yy=Math.max(j,prev+15);prev=yy;g+=line(l,j,w-r,j,z.c,'stroke-width="1.4" stroke-dasharray="5 4"')+txt(w-r+5,yy+4,f(z.v),'start',z.c)}
+ for(const s of lines){
+  let path='',move=true,py=s.right?right.Y:y;
+  for(let j=0;j<rows.length;j++){
+   let v=rows[j][s.i];if(!ok(v)){move=true;continue}
+   let x=X(j),vy=py(v);
+   if(s.bar){let bw=Math.min(24,iw/(opt.barCount||rows.length)*.62);g+='<rect x="'+(x-bw/2)+'" y="'+Math.min(vy,py(0))+'" width="'+bw+'" height="'+Math.abs(py(0)-vy)+'" rx="1" fill="'+s.c+'" opacity=".82"/>';continue}
+   if(j&&dates[j]-dates[j-1]>864e5*(opt.maxGap||20))move=true;
+   path+=(move?'M':'L')+x.toFixed(1)+','+vy.toFixed(1);move=false;
+   if(j===rows.length-1||rows.length<16)g+='<circle cx="'+x+'" cy="'+vy+'" r="3" fill="'+s.c+'"/>';
+  }
+  if(path)g+='<path d="'+path+'" stroke="'+s.c+'" stroke-width="2.15" fill="none" stroke-linejoin="round" stroke-linecap="round"/>';
+ }
+ el.innerHTML='<svg width="'+w+'" height="'+h+'" role="img" tabindex="0" aria-label="'+E(lines.map(x=>x.label).join('、'))+'，方向键浏览">'+g+'<line class="cursor" y1="'+t+'" y2="'+(h-b)+'" stroke="#68827e" stroke-dasharray="3 3" visibility="hidden"/></svg><div class="tip" hidden></div>';
+ let svg=el.firstElementChild,tip=el.lastElementChild,cur=svg.querySelector('.cursor'),at=rows.length-1;
+ function show(j){at=j;let x=X(j);cur.setAttribute('x1',x);cur.setAttribute('x2',x);cur.setAttribute('visibility','visible');
+ tip.hidden=false;tip.innerHTML='<b>'+rows[j][0]+'</b>'+lines.map(s=>'<br>'+E(s.label)+'　'+f(rows[j][s.i])+(s.unit||'')).join('')+(opt.extra?opt.extra(rows[j]):'');tip.style.left=clamp(x>l+iw/2?x-tip.offsetWidth-10:x+10,0,w-tip.offsetWidth)+'px';tip.style.top='8px'}
+ function hide(){cur.setAttribute('visibility','hidden');tip.hidden=true}
+ svg.onpointermove=svg.onpointerdown=e=>{let p=e.clientX-svg.getBoundingClientRect().left,j=0;for(let k=1;k<rows.length;k++)if(Math.abs(X(k)-p)<Math.abs(X(j)-p))j=k;show(j)};
+ svg.onpointerleave=svg.onblur=hide;svg.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();show(clamp(at+(e.key==='ArrowRight'?1:-1),0,rows.length-1))}else if(e.key==='Escape')hide()};
+}
+function hist(b){
+ if(b.n<2||!b.sd)return note('有效样本不足，无法比较分布。');
+ let lo=Math.min(...b.xs),hi=Math.max(...b.xs),n=18,step=(hi-lo)/n,a=Array(n).fill(0),idx=v=>clamp(Math.floor((v-lo)/step),0,n-1);b.xs.forEach(v=>a[idx(v)]++);
+ let bell=v=>b.n*step*Math.exp(-.5*((v-b.m)/b.sd)**2)/(b.sd*Math.sqrt(2*Math.PI)),top=Math.max(...a,bell(b.m)),y=v=>160-v/top*135;
+ let svg='<svg viewBox="0 0 330 189" style="display:block;width:100%;max-height:231px" aria-label="市盈率频数与正态参考曲线">';
+ a.forEach((v,i)=>{svg+='<rect x="'+(13+17*i)+'" y="'+y(v)+'" width="14" height="'+(160-y(v))+'" rx="1.8" fill="'+(b.v&&idx(b.v)===i?C[1]:'#8cbbb3')+'"><title>'+f(lo+i*step)+' 至 '+f(lo+(i+1)*step)+' 倍 · '+v+' 周</title></rect>'});
+ svg+='<path stroke="#365275" fill="none" stroke-width="2.1" d="'+Array.from({length:101},(_,i)=>(i?'L':'M')+(13+i*3.06)+','+y(bell(lo+(hi-lo)*i/100))).join('')+'"/>';
+ [0,.5,1].forEach(i=>svg+='<text x="'+(13+i*304)+'" y="180" font-size="11" fill="#546b72" text-anchor="'+(i===0?'start':i===1?'end':'middle')+'">'+f(lo+i*(hi-lo),1)+'×</text>');
+ return svg+'</svg>'+note('柱高为周数，橙柱标记当前区间。蓝线按相同均值和标准差拟合，仅供比形。')+guide('实际有 <b>'+pct(b.share)+'</b> 的周样本落在均值上下一个标准差内。正态分布的理论值为 68.27%，不能据此推算下周涨跌概率。');
+}
+function commonControls(allowPub){
+ if(!G)return tag(S.provider+'发布');
+ let a=allowPub&&live?[['pub',E(S.provider)+'发布']]:[];a.push(['asof','按公告日'],['review','季度回填']);
+ return seg(a,mode==='pub'&&!allowPub?'asof':mode,'setMode')
+}
+function cohortControls(){
+ let k=mode==='review'?'review':'asof';
+ return !G?.[k+'Core']?'':seg([['0','全名单 '+G.size+' 家'],['1','连续样本 '+G[k+'List'].length+' 家']],core?1:0,'setCore')
+}
+function origin(){
+ if(mode==='pub')return S.provider==='申万'?'申万行业发布值，保留原 PE 口径。':S.provider==='中证'?'中证行情滚动市盈率，按发布序列观察。':E(S.provider)+'发布值，保留来源口径。';
+ return '以 '+G.at+' 的固定名单回看，'+(mode==='review'?'按季回填，使用事后可见财报。':'按公告次日起计，数值可能含后续重列。')+'仅在所选 '+cohort+' 家齐备时画线。'
+}
+function peView(){
+ let refs=B.n>=26&&B.sd?[{label:'上沿 +1σ',v:B.hi,c:C[1],dash:true},{label:'均值',v:B.m,c:C[3],dash:true},{label:'下沿 −1σ',v:B.lo,c:'#288975',dash:true}]:[];
+ const valid=P.filter(r=>r[1]>0),brief=valid.length?valid[0][0]+' 至 '+last(valid)[0]+'，'+B.n+' 个有效周值。':'无有效周值。';
+ let adj=B.v&&B.m?change(B.v,B.m):null;
+ let top=metrics(stat('当前市盈率',mult(B.v),dateLabel()),stat('历史分位',pct(B.rank),'不高于当前值的周数占比'),stat('区间均值',mult(B.m),'标准差 '+f(B.sd)+' 倍'),stat('距均值',signed(adj),B.n>=26?'标准分 '+f(B.z):'样本不足 26 周'));
+ let p=heading('市盈率趋势',commonControls(true))+sub(origin())+(mode!=='pub'?'<div class="pad">'+cohortControls()+'</div>':'');
+ p+=chart(P,[{i:1,label:'市盈率',c:'#225c85',unit:' 倍'}],{h:304,refs})+note(brief+' 横轴按自然日期。移动指针、轻触或用左右方向键读数。');
+ if(mode!=='pub'&&B.n<.8*P.length)p+=guide('全名单在部分周缺数据，历史参考期缩短。'+(cohortControls()?'可切到连续样本查看更长区间。':'请先核对上市日期、停牌与披露记录。'),true);
+ let extra=heading('这条线怎么读')+titleText('位置与原因分开看',B.v&&B.n>=26?'当前值'+pos(B)+'。'+(B.v>B.hi?'先看市值有没有跑在利润前面，再查盈利是否处于周期低点。':B.v<B.lo?'先检查利润是否在周期高点、是否存在一次性收益，再判断低倍数能否维持。':'观察利润趋势和成分调整，区间内部仍可能发生经营恶化。'):'有效周数或盈利不足，暂不解读估值区间。');
+ if(G)extra+=titleText('把市值和利润配起来','固定名单中有 '+M.same.length+' 家可同比。总市值变动 '+signed(M.cap)+'，滚动归母净利润变动 '+signed(M.pr)+'。'+(ok(M.pr)&&ok(M.cap)?M.cap>M.pr?'市值增速更高，需检查估值扩张能否得到盈利支持。':'利润增速不低于市值增速，可继续拆查增长来源。':'需要更多可比披露。'));
+ if(G&&live)extra+=titleText('核对两种口径',S.provider+'发布值 '+mult(last(A)?.[2])+'。本期按可用的 '+M.m.length+' 家总市值除以合计归母净利润，得到 '+mult(M.pe)+'。样本时间、股本、亏损处理和财务更新时点都可能影响结果。');
+ let details='<details><summary>查看周度数据与缺口</summary>'+table(['日期','市盈率（倍）',mode==='pub'?'收盘点位':'可算家数'],P.map((x,i)=>[x[0],f(x[1]),mode==='pub'?f(A[i][1]):groupRows[i][5]+' / '+cohort]).reverse())+'</details>';
+ return top+grid(box(p),box(heading('市盈率分布')+sub('历史周频数与正态参考曲线')+hist(B)))+box(extra+details);
+}
+function baseChart(){
+ if(!live)return '';
+ let map=new Map(S.tri?.[2]||[]),z=A.filter(r=>!S.tri||map.has(r[0]));if(z.length<2)return '';
+ let base=z[0],r=z.map(v=>[v[0],v[1]/base[1]*100,S.tri?map.get(v[0])/map.get(base[0])*100:null]);
+ let ll=[{i:1,c:C[2],label:'价格指数'}];if(S.tri)ll.push({i:2,c:C[0],label:'全收益指数'});
+ return box(heading(S.tri?'把分红再投资算进去':'价格走势',tag('起点 = 100'))+sub(base[0]+' 至 '+last(z)[0]+'，价格变化 '+signed(last(r)[1]-100)+(S.tri?'，全收益变化 '+signed(last(r)[2]-100)+'。':'。'))+chart(r,ll,{h:232})+note(S.tri?'价格指数与全收益指数按同一日归一化。两线之差包含分红及再投资效果，未扣基金费率和跟踪误差。':'本图仅反映价格变化，不能读作含息收益。'));
+}
+function operation(){
+ if(!G){
+ let other=S.provider==='申万'?box(heading('市净率与股息率')+sub('左轴为市净率倍数，右轴为股息率百分数。')+chart(A,[{i:3,label:'市净率（左）',c:C[0],unit:' 倍'},{i:4,label:'股息率（右）',right:true,c:C[1],unit:'%'}],{dual:true,h:253})):'';return baseChart()+other+box(heading('还需哪些数据')+guide('本次只取得发布序列。要判断经营变化，需加入该指数的成分、周市值和累计季报。不能把指数点位当成总市值，也不能用点位除以 PE 冒充合计利润。',true));
+ }
+ let same=M.same.length,period=M.periods.length===1?M.periods[0]:'报告期不完全一致',tagline='可比 '+same+' 家 · '+period;
+ let top=metrics(stat('总市值',money(M.caps),'同组同比 '+signed(M.cap)),stat('滚动营业总收入',money(M.revs),'同组同比 '+signed(M.rev)),stat('滚动归母净利润',money(M.profits),'同组同比 '+signed(M.pr)),stat('利润增加家数',M.growing+' / '+same,'本期亏损 '+M.loss+' 家'));
+ let rows=groupRows.map(x=>[x[0],x[5]===cohort?x[1]:null,x[5]===cohort?x[op]:null,x[5]]),counts=new Set();
+ for(let i=rows.length-1;i>=0;i--){let k=rows[i][0].slice(0,4)+Math.floor((+rows[i][0].slice(5,7)-1)/3);if(counts.has(k)||!ok(rows[i][2]))rows[i][2]=null;else counts.add(k)}
+ let label=op===2?'滚动营收':'滚动归母净利润';
+ let p=heading('业绩与总市值',seg([[2,'营收'],[3,'归母净利润']],op,'setOp'))+sub('蓝柱取各季最后一个覆盖完整的周值，橙线为周市值。双轴单位均为亿元。')+'<div class="split pad">'+commonControls(false)+cohortControls()+'</div>';
+ if(counts.size<years*2&&cohortControls()&&!core)p+=guide('全名单可比期较短。切到连续样本，可查看较长时间的走势。',true);
+ p+=chart(rows,[{i:2,label:label+'（左）',c:'#4984b0',bar:true,unit:' 亿元'},{i:1,label:'总市值（右）',right:true,c:C[1],unit:' 亿元'}],{dual:true,h:314,money:true,barCount:counts.size,extra:x=>'<br>覆盖　'+x[3]+' / '+cohort+' 家'});
+ p+=note('上方数字按最新可用名单，'+tagline+'。趋势图按 '+G.at+' 固定名单回看，当前选用 '+cohort+' 家。'+(mode==='review'?'季度回填使用后见信息。':'按财报日期的次日起使用，存在重列影响。')+' 各周要求样本齐全，缺口留白。')+guide('比较斜率时先看下方同基准图。若市值跑赢营收，继续切到利润，检查利润率改善能否解释差距。');
+ let cmp=groupRows.filter(x=>x[5]===cohort&&x[1]>0&&x[2]>0&&x[3]>0)[0];
+ let paired=cmp?box(heading('从同一起点比较增速',tag(cmp[0]+' = 100'))+chart(groupRows.filter(x=>x[0]>=cmp[0]).map(x=>[x[0],...[1,2,3].map(i=>x[5]===cohort?x[i]/cmp[i]*100:null)]),[{i:1,label:'总市值',c:C[1]},{i:2,label:'滚动营收',c:C[2]},{i:3,label:'滚动利润',c:C[0]}],{h:238})+note('以首个市值、收入、利润均为正的完整周归一化。增发也会推高总市值，不能当作持有收益。')):'';
+ let q=G.quarters.filter(x=>x[0]>=ago(G.date,years));
+ let detail=box(heading('逐季核对合计数',tag('财报归属季'))+sub('按全部固定成分统计，每行是有完整 TTM 的公司合计。先比较覆盖家数。')+table(['报告期','覆盖','营业总收入 / 亿','归母净利润 / 亿','最晚相关公告'],q.slice().reverse().map(x=>[x[0],x[3]+' / '+G.size,f(x[1]),f(x[2]),x[4]])));
+ return top+box(p)+paired+baseChart()+detail;
+}
+function membersTable(list){
+ return table(['公司','行业','市值 / 亿','营收同比','归母同比','利润增减 / 亿','PE / 倍','近 12 月派现 / 亿','估算股息率','报告期','相关公告','市值日'],list.map(x=>[link(x.name,'https://data.eastmoney.com/stockdata/'+x.code+'.html')+' '+E(x.code),E(x.sector),f(x.cap,1),signed(x.revYoY),signed(x.profitYoY),ok(x.before)?f(x.profit-x.before,1):'—',x.profit>0?f(x.cap/x.profit):x.profit<0?'亏损':'—',f(x.cash,1),pct(ratio(x.cash,x.cap),2),E(x.period||'—'),E(x.notice||'—'),E(x.marketDate||'—')]));
+}
+function listMembers(){
+ let val=$('search').value.trim(),k=$('sort').value,ms=G.members.filter(x=>(x.name+x.code+x.sector).includes(val));
+ let by=x=>k==='yield'?ratio(x.cash,x.cap):k==='delta'?(ok(x.before)?x.profit-x.before:null):x[k];
+ ms.sort((a,b)=>(by(b)??-1e50)-(by(a)??-1e50));$('list').innerHTML=membersTable(ms);$('nrow').textContent=ms.length+' 家';
+}
+function composition(){
+ if(!G)return box(heading('成分与分红')+guide('本对象仅含发布数据。没有同日的成分明细，暂不推断集中度、盈利贡献或派现来源。',true))+baseChart();
+ let groups=Object.create(null);for(let m of M.m){let k=m.sector||'待核';(groups[k]??=[]).push(m)}
+ let top=Object.entries(groups).map(([k,v])=>[k,v.length,ratio(sum(v,x=>x.cap),M.caps),sum(v,x=>x.profit)]).sort((a,b)=>b[2]-a[2]);
+ let cc=heading('哪些行业占了大头')+sub('左列按家数，右列按 A 股价格口径的总市值占比。')+top.slice(0,8).map(x=>hbar(x[0]+' · '+x[1]+' 家',x[2],pct(x[2]))).join('')+note(G.at+' 名单，可算 '+M.m.length+' / '+G.size+' 家。行业取记录中的分类，展示市值占比最高的八组。')+'<details><summary>查看行业合计与利润</summary>'+table(['行业','家数','市值占比','归母利润 / 亿'],top.map(x=>[E(x[0]),x[1],pct(x[2]),f(x[3])]))+'</details>';
+ let w=S.closeweight,ww=heading('指数实际权重');
+ if(w){
+ let r=w[1].slice().sort((a,b)=>b[2]-a[2]),inSet=new Set(G.members.map(x=>x.code)),prev=new Set(r.map(x=>x[0])),added=G.members.filter(x=>!prev.has(x.code)),gone=r.filter(x=>!inSet.has(x[0]));
+ ww+=sub(w[0]+' 权重快照，前十合计 '+pct(sum(r.slice(0,10),x=>x[2]),2)+'。')+r.slice(0,8).map(x=>hbar(x[1],100*x[2]/r[0][2],pct(x[2],2),C[2])).join('')+note('条长以第一名为基准。'+(G.at!==w[0]?'成分日期与权重日期不同，请分开看。':'权重不等同于总市值占比。'))+'<details><summary>名单差异与全部权重</summary>'+note('从 '+w[0]+' 到 '+G.at+'，新增 '+added.length+' 家 '+added.map(x=>E(x.name)).join('、')+'。移出 '+gone.length+' 家 '+gone.map(x=>E(x[1])).join('、')+'。')+table(['证券','代码','权重'],r.map(x=>[E(x[1]),E(x[0]),pct(x[2],3)]))+'</details>';
+ }else ww+=guide('未取得权重文件。自选组合不推断基金仓位。');
+ let ind=S.indicator;
+ let calc=metrics(stat('近 12 个月估算派现',money(M.divs),'同组同比 '+signed(M.cash)),stat('合计派现 ÷ 总市值',pct(M.yield,2),'估算值，非未来承诺'),stat('市值变动',signed(M.cap),'可比 '+M.same.length+' 家'),stat(ind?'中证股息率 2':'归母利润变动',ind?pct(ind[4],2):signed(M.pr),ind?'计算用股本 · '+ind[0]:'同组同比'));
+ let y=groupRows.map(x=>[x[0],x[5]===cohort?x[4]:null,x[5]===cohort?ratio(x[4],x[1]):null]);
+ let dc=box(heading('高股息来自派现增加，还是市值下降？',cohortControls())+sub('固定样本 '+cohort+' 家，按除息日滚动统计已实施的税前现金分红。')+chart(y,[{i:1,label:'近 12 个月派现（亿元，左）',c:C[0]},{i:2,label:'估算股息率（%，右）',c:C[1],right:true,unit:'%'}],{dual:true,h:230,money:true})+guide('可比组近 12 个月派现同比 '+signed(M.cash)+'，同期总市值变化 '+signed(M.cap)+'。'+(ok(M.cash)&&ok(M.cap)?(M.cash>M.cap?'分子增速更高，股息率上升。':'分子增速没有超过分母，股息率未抬升。'):'暂缺可比记录。')+' 继续核对中期分红、特别分红和除息日跨期。')+note('每笔以每 10 股税前派现 × 数据源总股本 ÷ 10 估算，可能受库存股、差异分红和股本变化影响。无匹配派现记录按零笔计，仍需查公告。'));
+ let splitview='';
+ if(M.same.length>1&&top.length>1){
+  const sector=top[0][0],major=M.same.filter(x=>x.sector===sector),other=M.same.filter(x=>x.sector!==sector);
+  if(major.length&&other.length)splitview=box(heading('剔除最大行业，结论还成立吗？')+sub('以当前总市值占比最高的行业分组，只保留两期均有记录的公司。金额单位为亿元。')+table(['分组','可比家数','市值变化','营收变化','归母利润变化','利润增减额','利润增加家数'],[[E(sector),major],['其余公司',other],['全部可比',M.same]].map(([label,ms])=>{
+   const total=k=>sum(ms,x=>x[k]),dy=(k,b)=>signed(change(total(k),total(b)));
+   return [label,ms.length,dy('cap','oldCap'),dy('rev','oldRev'),dy('profit','before'),f(total('profit')-total('before'),1),ms.filter(x=>x.profit>x.before).length]
+  }))+note('这里拆的是合计利润的变化。分析指数点位贡献时，还需用各期真实权重和个股收益。'));
+ }
+ let events=M.m.flatMap(x=>(x.events||[]).map(e=>[E(x.name),E(x.code),e[0],e[2],f(e[1])])).sort((a,b)=>b[2].localeCompare(a[2]));
+ if(events.length)dc+=box('<details style="margin:0"><summary>查看近两年派现明细 · '+events.length+' 笔</summary>'+table(['公司','代码','除息日','所属报告期','估算派现 / 亿'],events)+'</details>');
+ return calc+grid(box(cc),box(ww),true)+splitview+dc+box(heading('逐家公司核对','<span id="nrow" class="tag"></span>')+sub('同比按相同报告季度的滚动四季计算，基期利润非正时改看增减额。')+'<div class="row tabletools"><input id="search" type="search" placeholder="公司、代码或行业" oninput="listMembers()"><select id="sort" onchange="listMembers()"><option value="cap">按市值排序</option><option value="yield">按股息率排序</option><option value="delta">按利润增量排序</option><option value="revYoY">按营收增速排序</option></select></div><div id="list"></div>');
+}
+function scan(){
+ let records=all.map(s=>{
+ let g=D.groups.find(g=>g.code===s.code),m=analyzeMembers(g),a=shorten(s.points),pp=a.length?a.map(x=>[x[0],x[2]]):shorten(g.asof).map(x=>[x[0],x[5]===g.size&&x[3]>0?x[1]/x[3]:null]),b=stats(pp);
+ return {s,g,m,b,a,perf:compare(a),date:last(pp)?.[0]}});
+ let cross=records.filter(x=>x.g&&x.g.size>1),sw=records.filter(x=>x.s.provider==='申万').sort((x,y)=>(y.b.rank??-1)-(x.b.rank??-1)),other=records.filter(x=>x.s.provider!=='申万');
+ let summary=box(heading('估值放在各自历史里看',tag('当前窗口 '+years+' 年'))+sub('每行按自己的周样本计算，不按绝对倍数排高低。点击名称查看该对象。')+table(['指数或组合','分类','数据日','近一年价格','PE（倍）','下沿','均值','上沿','历史分位','有效周数'],other.map(x=>[jump(x.s.code,x.s.name),E(x.s.kind),x.date,signed(x.perf),f(x.b.v),f(x.b.lo),f(x.b.m),f(x.b.hi),pct(x.b.rank),x.b.n]))+note('上市板块看覆盖，宽基看大中小盘，行业看景气，风格看筛选条件。自选组与个股按公告日自算，指数采用发布序列。'));
+ let breakd=cross.length?box(heading('市值变化，有多少经营支撑？')+sub('固定当前名单，取每组市值、营收、利润都有可比记录的公司。市值变化包含股本变化。')+table(['组合','可比 / 总数','市值同比','营收同比','利润同比','利润增加家数','派现同比','当前合计 PE'],cross.map(({s,m,g})=>[jump(s.code,s.name),m.same.length+' / '+g.size,signed(m.cap),signed(m.rev),signed(m.pr),m.growing,signed(m.cash),f(m.pe)]))+note('“当前合计 PE”覆盖当期可用样本。其他增速使用同比可比组，派现按除息日统计。')):'';
+ let wide=records.filter(x=>x.s.kind==='宽基'&&x.a.length),cmp='';
+ if(wide.length>1){
+ let maps=wide.map(x=>new Map(x.a.map(p=>[p[0],p[1]]))),days=wide[0].a.map(x=>x[0]).filter(d=>maps.every(m=>m.get(d)>0));
+ if(days.length>1)cmp=box(heading('宽基价格指数对照',tag(days[0]+' = 100'))+chart(days.map(d=>[d,...maps.map(m=>m.get(d)/m.get(days[0])*100)]),wide.map((x,i)=>({i:i+1,label:x.s.name,c:C[i%C.length]})),{h:260})+note('仅取共同日期，指数发布前的数据可能为回溯序列。不能从这张价格图推断净利润增速。'));
+ }
+ let ind=sw.length?box(heading('申万一级行业',tag(sw.length+' 个行业'))+sub('按各行业自身 PE 历史分位从高到低排列。低分位仍需查周期利润，高分位要区分价格上涨和利润下滑。')+table(['行业','数据日','近一年价格','PE（倍）','历史分位','位置','PB（倍）','股息率','有效周数'],sw.map(x=>[jump(x.s.code,x.s.name),x.date,signed(x.perf),f(x.b.v),pct(x.b.rank),pos(x.b),f(last(x.a)?.[3]),pct(last(x.a)?.[4],2),x.b.n]))+note('分类与行业成分可能随时间变化。申万序列和中证同名行业的样本、计算方法不一定相同。')):'';
+ return summary+breakd+cmp+ind;
+}
+function revalue(){
+ let growth=+$('shock').value,target=+$('target').value;$('shockVal').textContent=signed(growth,0);$('targetVal').textContent=mult(target);
+ let move=((1+growth/100)*target/B.v-1)*100;
+ $('result').innerHTML='在样本和股本不变时，对应的市值变化约为 <b class="big">'+signed(move)+'</b>。';
+}
+function watch(){
+ let tasks=[],headline=D.notes?.[code];
+ const add=(t,v,a)=>tasks.push('<div class="check"><div class="id">'+String(tasks.length+1).padStart(2,'0')+'</div><div><h3>'+E(t)+'</h3><p>'+E(v)+'</p>'+sub(E(a))+'</div></div>');
+ if(headline?.tasks)for(const x of headline.tasks)add(...x);
+ if(B.v&&B.n>=26&&B.sd){
+ let excess=change(B.v,B.m);
+ add('下周收盘后，重算市盈率和参考线','当前 '+mult(B.v)+'，均值 '+mult(B.m)+'，上沿 '+mult(B.hi)+'，下沿 '+mult(B.lo)+'。'+(excess>0?'若市值不动，盈利需增长约 '+pct(excess)+' 才能回到当前均值。':'先判断低倍数是否来自短期利润高峰。'),'若估值跨线，分开核对价格、盈利更新与调样。若只是换样引起跳变，按新旧名单分别重算。');
+ }else add('补齐可比较的历史数据','样本不足，或当前 PE 无意义。','核对合计利润和亏损家数，再检查上市时间、停牌和数据源。');
+ if(G&&M.same.length){
+ let sorted=M.same.slice().sort((a,b)=>(b.profit-b.before)-(a.profit-a.before)),big=sorted[0],small=last(sorted);
+ add('下一份季报，核对盈利增长是否扩散','当前 '+M.growing+' / '+M.same.length+' 家利润增加。'+(sorted.length>1?'其中增量最大的是 '+big.name+'（'+f(big.profit-big.before,1)+' 亿），最小的是 '+small.name+'（'+f(small.profit-small.before,1)+' 亿）。':''),'同时比较合计利润与剔除最大贡献者后的增速。若合计改善而多数公司仍下滑，进一步区分集中拉动和普遍复苏。');
+ if(S.kind==='风格'||M.divs>0)add('下次分红公告，按归属年度复核','近 12 个月派现估算同比 '+signed(M.cash)+'，同期市值 '+signed(M.cap)+'。','先核对中期、末期和特殊分红的除息日。若同年度每股股息、利润和可分配现金都减少，重新评估分红延续性。');
+ }else add('下次财报，补上经营证据','仅有指数发布序列，尚不能归因于市值或利润。','取得当期成分、合计收入和合计归母利润，优先核对前十大权重与亏损公司。');
+ let n=S.name;
+ if(/银行|六大行|股份行/.test(n))add('银行季报，拆开收入和信用成本','利息支出下降可以短期改善利润。','并看净息差、贷款增速、不良生成、拨备和资本充足率。若利润改善主要来自少提减值，检查后续资产质量。');
+ if(/汽车|汽配/.test(n))add('月度销量公布后，拆开量、价和利润率','销量增长可能被价格竞争抵消。','对照上牌量、单车收入、折扣、存货和毛利率。量增而价利齐跌时，暂缓把增长解释为景气回升。');
+ if(/半导体|电子|科创/.test(n))add('季度更新，检查订单能否转成现金','高估值可能依赖少数公司的需求预期。','同时查订单、库存周转、毛利率与经营现金流。若收入增加而库存及应收更快上升，复核需求持续性。');
+ if(/白酒|食品饮料/.test(n))add('旺季后检查终端销售','发货额与终端实际销量可能不同步。','核对批价、经销商库存、合同负债和回款。若批价走弱、库存上升，检查利润是否仍可持续。');
+ let test=B.v&&B.m&&B.n>=26?box(heading('如果利润或估值变化')+sub('只检验假设，不预测涨跌。默认假设利润不变、PE 回到当前窗口均值。')+'<div class="sweep"><label for="shock">利润变化</label><input id="shock" type="range" min="-50" max="50" value="0"><b id="shockVal"></b></div><div class="sweep"><label for="target">情景 PE</label><input type="range" id="target" min="0.01" step="0.01" max="'+(Math.max(B.v,B.hi)*1.6).toFixed(2)+'" value="'+B.m.toFixed(2)+'"><b id="targetVal"></b></div><div class="guide" id="result"></div>'+note('市值变化 =（1 + 利润变化率）× 情景 PE ÷ 当前 PE − 1。未考虑分红、股本和成分变化。')):'';
+ return box(heading('下一步关注',tag(S.name))+sub('每次更新都先核对同一批公司的数据，再判断上一次解释是否仍成立。')+tasks.join(''))+test;
+}
+function how(){
+ let video=(id,t,title)=>link(title,'https://www.bilibili.com/video/'+id+'/?t='+t),v1='BV1t41xzSEsZ',v2='BV1BckxzdEN7',v3='BV1bZGe6yExD';
+ let cuts=box(heading('三期视频怎么用',tag('黄阳的学习分享'))+sub('下列时间可跳回原片。图表由公开数据重新计算，作者的当时判断只作案例。')+
+ titleText('01　指数与行业的市盈率趋势图，制作方法和分析思路',video(v1,78,'01:18 周市值与 TTM')+'　'+video(v1,185,'03:05 季度回填')+'　'+video(v1,248,'04:08 分布与参考线')+'　'+video(v1,360,'06:00 银行分组')+'　'+video(v1,636,'10:36 八年与权重')+'　'+video(v1,717,'11:57 低估值陷阱')+'<br>把各公司的总市值相加、归母利润相加再相除。观察估值偏离均值后，回到权重公司的业务变化。')+
+ titleText('02　中证红利指数能不能搞？',video(v2,182,'03:02 股息率的分母')+'　'+video(v2,216,'03:36 成分与市值')+'　'+video(v2,292,'04:52 个案对比')+'　'+video(v2,395,'06:35 分红滞后')+'　'+video(v2,464,'07:44 整体业绩')+'　'+video(v2,540,'09:00 后续现金流')+'<br>作者按银行、资源、传统企业、交通基建分组。本报告按数据源行业重算。先核对派息与盈利，再讨论未来的增长和持续时间。')+
+ titleText('03　A 股市场指数体系分析思路',video(v3,358,'05:58 四类指数')+'　'+video(v3,480,'08:00 宽基分层')+'　'+video(v3,634,'10:34 合并经营数据')+'　'+video(v3,1043,'17:23 汽车行业')+'　'+video(v3,1169,'19:29 风格因子')+'　'+video(v3,1330,'22:10 赎回与联动')+'<br>上证指数只覆盖部分市场。宽基比较规模与风险，行业先找经营趋势，风格要核对筛选规则与集中度。基金赎回只是可能解释，需另查份额变化。'));
+ let methods=box(heading('计算约定与限制')+titleText('01　先固定样本与时间','中证、申万行情按自然周末次记录抽样。自算用名单日的固定公司回看，存在幸存者偏差，不代表历次真实持仓。连续样本要求首尾有值，且至少覆盖整段 97% 的周；各周仍须齐备才连线。市值最多向前找 10 天，财报期末距观察日超过 230 天即留空。')+
+ titleText('02　先合计再相除','公司总市值使用东方财富总市值字段，含多地上市公司的 A 股价格折算影响。营收为营业总收入，利润为归母净利润。TTM = 本年累计 + 上年全年 − 上年同期；年末用年报。整体 PE = 合计总市值 ÷ 合计滚动归母净利润，保留亏损公司，合计非正时不画 PE。未按指数权重二次加权。')+
+ titleText('03　两种时间视角','按公告日从所需报表均公告后的次日生效，数据商若重列历史数仍有修订偏差。季度回填用市值所属季度的 TTM，未披露时暂用上期，结果仅供复盘。收入和利润同比按相同报告期，市值同比优先取上年同日或之前最近收盘，最多回找 10 天。')+
+ titleText('04　参考线与新增检验','窗口内正 PE 的算术均值 ± 1 个总体标准差。历史分位为不超过当前值的比例。切换年限重算，参考线含窗口内全部数据，不能用作历史时点交易信号。分位、连续样本、归一化、全收益、派现估算和情景计算是本工具补充。')+
+ titleText('05　分清编制规则和投资观点','规模层级是简化理解。真实选样还要看流动性、缓冲区和调样时间。'+(D.series.some(x=>x.code==='000922')?'中证红利的编制还考虑分红连续性、支付率等条件，不能简化成只看当期股息率。':'')+'估值偏离不保证反转，市值变化也不等于指数收益。'));
+ let links=[link('中证指数官网','https://www.csindex.com.cn/'),link('申万指数','https://www.swsresearch.com/'),link('东方财富业绩报表','https://data.eastmoney.com/bbsj/'),link('估值分析','https://data.eastmoney.com/gzfx/'),link('分红送配','https://data.eastmoney.com/yjfp/'),link('巨潮公告','https://www.cninfo.com.cn/'),link('中证红利方案（2022 版）','https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/000922_Index_Methodology_cn.pdf')];
+ let rows=D.series.map(s=>[E(s.name)+' '+E(s.code),link('行情原始数据',s.link),s.tri?link(s.tri[0],s.tri[3]):'—',link('成分',s.consLink),link('权重',s.closeweightLink),link('指标',s.indicatorLink)]);
+ return cuts+methods+box(heading('数据来源与复核')+sub('请求区间 '+D.start+' 至 '+D.end+'。下载链接可能随官网更新，原报告数值已内嵌。')+'<div class="links pad">'+links.join('')+'</div>'+note('东方财富数据表为 RPT_LICO_FN_CPD（业绩报表）、RPT_VALUEANALYSIS_DET（总市值）、RPT_SHAREBONUS_DET（派现）。中证行情使用 index-perf 的 peg 列，指数指标表按总股本和计算用股本分别披露。')+(D.notes?.sources||[]).map(x=>link(x[0],x[1])).join('　')+table(['指数','发布序列','全收益','名单','权重','估值文件'],rows)+(D.warn.length?guide(E(D.warn.join(' / ')),true):''));
+}
+function draw(){
+ charts=[];state();$('subject').value=code;$('asof').textContent='数据截至 '+dateLabel();
+ $('eyebrow').textContent=S.kind+'　/　'+(live?S.code:'固定样本')+'　·　'+dateLabel();$('name').textContent=S.name+' · '+tabs[tab];
+ $('ranges').innerHTML=[1,3,5,8].map(x=>'<button class="'+(years===x?'on':'')+'" onclick="setYears('+x+')">'+x+' 年</button>').join('');
+ $('nav').innerHTML=Object.entries(tabs).map(([k,n])=>'<a href="#'+k+'" class="'+(k===tab?'on':'')+'" onclick="event.preventDefault();switchTab(\''+k+'\')">'+n+'</a>').join('');
+ let pe=(mode==='pub'?S.provider+'发布':'固定样本')+' PE '+mult(B.v)+'，'+(ok(B.rank)?'在所选窗口的历史分位为 '+pct(B.rank)+'。':'有效数据不足。');
+ let main=ok(M.pr)&&ok(M.cap)?'可比 '+M.same.length+' 家公司总市值同比 '+signed(M.cap)+'，滚动归母净利润同比 '+signed(M.pr)+'。':'先看估值变化，再核对成分与经营数据。';
+ $('lead').textContent=tab==='how'?'从原片的图表回到计算公式、样本日期和数据来源。':tab==='scan'?'先比较各指数相对自身历史的位置，再检查同一批公司的经营表现。':tab==='mix'?'先数公司，再核对市值和实际权重。股息率的变化还要拆成派现金额与市值两部分。':tab==='op'?main:pe+main;
+ $('content').innerHTML=({pe:peView,op:operation,mix:composition,scan,watch,how})[tab]();
+ if(D.warn.length)$('content').insertAdjacentHTML('afterbegin','<div class="box warm">'+E(D.warn.join(' / '))+'</div>');if($('search'))listMembers();if($('shock')){$('shock').oninput=$('target').oninput=revalue;revalue()}
+ charts.forEach(fn=>fn());
+ let nav=$('nav'),active=nav.querySelector('.on');if(active)nav.scrollLeft=Math.max(0,active.offsetLeft-nav.offsetLeft-25);
+}
+function exportData(){
+ let x={对象:S.name,代码:code,截止:dateLabel(),窗口:years,口径:origin(),市盈率周值:P,参考线:{均值:B.m,标准差:B.sd,上沿:B.hi,下沿:B.lo,历史分位百分数:B.rank},发布序列列序:['日期','收盘','PE','可选PB','可选股息率%'],发布序列:A,合并数据列序:['日期','总市值亿','总营收TTM亿','归母利润TTM亿','近一年派现亿','覆盖','亏损'],固定样本:G,权重快照:S.closeweight,全收益:S.tri,来源:S.link,说明:'按公告日为 asof，季度回填为 review。季度表为报告期、营收、归母、覆盖、最晚相关公告。'};
+ if(tab==='scan'){x.全部对照=D.series;x.全部组合=D.groups}
+ let url=URL.createObjectURL(new Blob([JSON.stringify(x,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='研究数据-'+code+'-'+dateLabel()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+$('subject').innerHTML=[...new Set(all.map(s=>s.kind))].map(k=>'<optgroup label="'+E(k)+'">'+all.filter(s=>s.kind===k).map(s=>'<option value="'+E(s.code)+'">'+E(s.name)+(s.points.length?'　'+E(s.code):'')+'</option>').join('')+'</optgroup>').join('');
+$('subject').onchange=e=>choose(e.target.value);let timer;window.onresize=()=>{clearTimeout(timer);timer=setTimeout(()=>charts.forEach(fn=>fn()),100)};draw();
+</script></body></html>
